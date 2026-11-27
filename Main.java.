@@ -1,0 +1,126 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner teclado = new Scanner(System.in);
+        ListaReproduccion playlist = new ListaReproduccion();
+
+        int opcion;
+
+        do {
+            System.out.println("\n===== GESTOR DE PLAYLIST MUSICAL =====");
+            System.out.println("1. Agregar cancion al inicio");
+            System.out.println("2. Agregar cancion al final");
+            System.out.println("3. Insertar despues de otra cancion");
+            System.out.println("4. Mostrar playlist");
+            System.out.println("5. Buscar por titulo");
+            System.out.println("6. Buscar por artista");
+            System.out.println("7. Eliminar por ID");
+            System.out.println("8. Eliminar por titulo");
+            System.out.println("9. Reproducir siguiente cancion");
+            System.out.println("10. Mostrar duracion total");
+            System.out.println("0. Salir");
+            System.out.print("Selecciona una opcion: ");
+
+            opcion = teclado.nextInt();
+            teclado.nextLine();
+
+            switch (opcion) {
+
+                case 1:
+                case 2:
+                case 3:
+
+                    System.out.print("ID: ");
+                    int id = teclado.nextInt();
+                    teclado.nextLine();
+
+                    System.out.print("Titulo: ");
+                    String titulo = teclado.nextLine();
+
+                    System.out.print("Artista: ");
+                    String artista = teclado.nextLine();
+
+                    System.out.print("Duracion en segundos: ");
+                    int duracion = teclado.nextInt();
+                    teclado.nextLine();
+
+                    if (id <= 0 || duracion <= 0) {
+                        System.out.println("El ID y la duracion deben ser positivos.");
+                        break;
+                    }
+
+                    Cancion nueva = new Cancion(
+                        id, titulo, artista, duracion
+                    );
+
+                    if (opcion == 1) {
+                        playlist.insertarInicio(nueva);
+                    } else if (opcion == 2) {
+                        playlist.insertarFinal(nueva);
+                    } else {
+                        System.out.print("Titulo de referencia: ");
+                        String referencia = teclado.nextLine();
+
+                        playlist.insertarDespues(referencia, nueva);
+                    }
+
+                    break;
+
+                case 4:
+                    playlist.mostrarLista();
+                    break;
+
+                case 5:
+                    System.out.print("Escribe el titulo: ");
+                    String buscarTitulo = teclado.nextLine();
+
+                    playlist.buscarTitulo(buscarTitulo);
+                    break;
+
+                case 6:
+                    System.out.print("Escribe el artista: ");
+                    String buscarArtista = teclado.nextLine();
+
+                    playlist.buscarArtista(buscarArtista);
+                    break;
+
+                case 7:
+                    System.out.print("Ingresa el ID: ");
+                    int eliminarId = teclado.nextInt();
+                    teclado.nextLine();
+
+                    playlist.eliminarID(eliminarId);
+                    break;
+
+                case 8:
+                    System.out.print("Ingresa el titulo: ");
+                    String eliminarTitulo = teclado.nextLine();
+
+                    playlist.eliminarTitulo(eliminarTitulo);
+                    break;
+
+                case 9:
+                    playlist.reproducirSiguiente();
+                    break;
+
+                case 10:
+                    playlist.duracionTotal();
+                    break;
+
+                case 0:
+                    System.out.println("Saliendo del programa...");
+                    break;
+
+                default:
+                    System.out.println("Opcion no valida.");
+            }
+
+        } while (opcion != 0);
+
+        teclado.close();
+    }
+}
